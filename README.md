@@ -1,5 +1,19 @@
 # yt-dlp 视频下载助手
 
+> ## ⚡ v2.1.1 全能版（2026-11-26）
+>
+> 新增 **视频号** 与 **快手** 两个引擎，一个入口覆盖 视频号 / 抖音 / 快手 / 小红书 / B站 / YouTube / TikTok / X。
+> 完整技能包在 [`video-download/`](video-download/)，**整个目录**丢进 `%USERPROFILE%\.workbuddy\skills\` 即可用，无需构建、无需 npm install。
+>
+> ```bash
+> git clone https://github.com/Zeno-Zhu/ytdlp-video-downloader
+> cp -r ytdlp-video-downloader/video-download ~/.workbuddy/skills/
+> python ~/.workbuddy/skills/video-download/scripts/doctor.py   # 七项自检
+> ```
+>
+> 根目录的 `vdl.py` + 浏览器插件 + MCP 是 v1 单内核形态，**保持不变、继续可用**；
+> v2 的差别只在多出的两个引擎（视频号走浏览器链路 `sph`，快手走媒体流嗅探 `sniff`）。
+
 基于 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 的视频下载工具，四层入口共用同一个下载内核：
 **浏览器插件**（点着用）、**命令行 `vdl.py`**（一行命令）、**MCP 服务器**（给 AI 直接调用）、
 **Skill / AGENTS.md**（让 AI 知道怎么用）。
